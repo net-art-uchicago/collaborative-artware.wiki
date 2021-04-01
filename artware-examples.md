@@ -33,6 +33,8 @@ If you'd like to dive deeper, you can access an [excerpt](https://www.nettime.or
 
 - [Cyber Paint](https://www.creativeapplications.net/membersonly/inside-the-artists-headset-sterling-crispins-cyber-paint/) by [Sterling Crispin](http://www.sterlingcrispin.com/)
 
+- [D.dress](https://mary-huang.com/projects/ddress/ddress.html) by [Mary Huang](https://mary-huang.com/) (who also worked on [Quill](https://mary-huang.com/projects/quill/quill.html), a VR drawing/animation app similar to the two above)
+
 - [Zetamaze](https://brannon.online/project/zetamaze) by [Brannon Dorsey](https://brannon.online/)
 
 - [Willy Detector](https://charliegerard.dev/project/willy-detector) by [Charlie Gerard](https://charliegerard.dev/)
@@ -46,3 +48,5 @@ If you'd like to dive deeper, you can access an [excerpt](https://www.nettime.or
 - [Rompola](http://rompola.com/) ([video](https://vimeo.com/74564795)) by [Lawrie Cape](https://lawriecape.co.uk/)
 
 - [Draw to Art](https://www.youtube.com/watch?v=Y1x52RMwM0Q) by Google Creative Lab, Google Arts & Culture Lab and [IYOIYO](https://iyoiyo.studio/)  
+
+- Auto-Illustrator (documented [here](https://archive.transmediale.de/content/signwave-auto-illustrator) and [here](https://artelectronicmedia.com/en/artwork/auto-illustrator/)) by [Adrian Ward](https://en.wikipedia.org/wiki/Adrian_Ward_(artist)).
