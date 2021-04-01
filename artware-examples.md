@@ -1,5 +1,4 @@
-# A Brief Introduction to Artware
-## or Software Art
+# A Brief Introduction to Artware (Software Art)
 
 > The term ‘software art’ acquired a status of an umbrella term for a set of practices approaching software as a cultural construct. Questioning software culturally means not taking for granted, but focusing on, recognising and problematising its distinct aesthetics, poetics and politics captured and performed in its production, dissemination, usage and presence, contexts which software defines and is defined by, histories and cultures built around it, roles it plays and its economies, and various other dimensions. Software, deprived of its alleged ‘transparency’, turns out to be a powerful mechanism, a multifaceted mediator structuring human experience, perception, communication, work and leisure, a layer occupying central positions in the production of digital cultures, politics and economies. — [Olga Goriunova](https://archive.bleu255.com/dah/_q_softwareart.html) (2007)
 
