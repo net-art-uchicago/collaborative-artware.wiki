@@ -1,7 +1,5 @@
 # Collaborative Artware Wiki
-### MAAD 23655 (Spring 2021)
-- [Class Syllabus](https://github.com/net-art-uchicago/collaborative-artware/wiki/syllabus)
-- [Class Shared Doc](https://docs.google.com/document/d/10z5q51Mb2Q8coh1VBxv_QTZL-UZiYQ3g__3bOAW_v-U/edit)
+### MAAD 23655 (Spring 2021) [Class Syllabus](https://github.com/net-art-uchicago/collaborative-artware/wiki/syllabus)
 
 ### Class Tools
 
