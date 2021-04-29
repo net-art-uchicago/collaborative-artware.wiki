@@ -14,7 +14,7 @@ We'll be using standard **open-source development tools** in order to work colla
 - [A Brief Introduction to Creative Technology](https://github.com/net-art-uchicago/collaborative-artware/wiki/creative-technology)
 - [A Brief Introduction to Artware (Software Art)](https://github.com/net-art-uchicago/collaborative-artware/wiki/artware-examples)
 
-**Development Process**
+### Development Process
 
 When a project has finished it's initial design phase (site maps, user flow, wireframes, graphic designs, etc.) it's time to begin the development process. Tools like git and GitHub provide a set of common utilities for software development, versioning and collaboration. There's no single way to use these tools, instead there are various workflows and methodologies which fit the styles and needs of different sorts of projects and teams. The development workflow below borrows from various Agile/Scrum methodologies as well as Open Source development workflows, which have been adapted and amalgamated to fit the needs/goals of this class as well as the specific concept we've come up with this quarter. These might change throughout the course of the quarter depending on how our idea/project develops.
 
