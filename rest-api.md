@@ -1,5 +1,4 @@
-## JSON Data Format (todo)
-# File Structure:
+## File Structure:
 ```
 ├── collaborative-ware
 |   ├── private
@@ -10,7 +9,7 @@
 │   |   |   ├── user_n.json
 ```
 
-# user_#.json:
+## user_#.json:
 ```js
 {
    "id":"1", // user ID
