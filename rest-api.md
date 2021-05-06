@@ -1,5 +1,20 @@
 ## JSON Data Format (todo)
-Query Parameters: 'id', 'username'...
+# File Structure:
+├── collaborative-ware
+|   ├── private
+│   |   ├── users
+│   |   |   ├── user_1.json
+│   |   |   ├── user_3.json
+│   |   |   ├── user_n.json
+
+# user_#.json:
+{
+   "id":"1", []: # user ID
+   "display_name": "test1",
+   "username": "test1username",
+   "password": "artdude1password",
+   "avatar": {"head": 1, "eyes": 2, "hair": 5}
+}
 
 ## Table of Contents
 1. GET Requests
