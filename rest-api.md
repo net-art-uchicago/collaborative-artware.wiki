@@ -1,5 +1,6 @@
 ## JSON Data Format (todo)
 # File Structure:
+```js
 ├── collaborative-ware
 |   ├── private
 │   |   ├── users
