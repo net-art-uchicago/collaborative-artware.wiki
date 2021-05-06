@@ -1,4 +1,4 @@
-## Table of Contents
+## JSON Data Format (todo)
 Query Parameters: 'id', 'username'...
 
 ## Table of Contents
@@ -10,6 +10,7 @@ Query Parameters: 'id', 'username'...
 ### Event: Request {parameter} by ID <a name="id"></a>
 
 {id} : user id
+
 {parameter} : specified parameter | Supported Parameters: {'username'}
 
 URL Format: http://localhost:8000/api/users/{id}/{parameter}
