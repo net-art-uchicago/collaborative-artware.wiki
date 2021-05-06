@@ -3,7 +3,6 @@ Query Parameters: 'id', 'username'...
 
 ## Table of Contents
 1. [Request: {parameter} by ID](#id)
-2. [Event: Disconnect](#dc)
 ***
 
 ### Event: Request {parameter} by ID <a name="id"></a>
@@ -11,4 +10,5 @@ Query Parameters: 'id', 'username'...
 Supported Parameters: 'username'...
 
 URL Format: http://localhost:8000/api/users/{id}/{parameter}
+
 Example: http://localhost:8000/api/users/2/username
