@@ -7,6 +7,7 @@
 │   |   |   ├── user_1.json
 │   |   |   ├── user_3.json
 │   |   |   ├── user_n.json
+```
 
 # user_#.json:
 ```js
