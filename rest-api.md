@@ -16,7 +16,7 @@
    "id":"1", // user ID
    "display_name": "test1", // display name
    "username": "test1username", // username
-   "password": "artdude1password", // password
+   "password": "48731543817", // password hash
    "avatar": {"head": 1, "eyes": 2, "hair": 5} // avatar
 }
 ```
