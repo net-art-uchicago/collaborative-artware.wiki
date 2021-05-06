@@ -9,7 +9,8 @@ Query Parameters: 'id', 'username'...
 
 ### Event: Request {parameter} by ID <a name="id"></a>
 
-Supported Parameters: 'username'...
+{id} : user id
+{parameter} : specified parameter | Supported Parameters: {'username'}
 
 URL Format: http://localhost:8000/api/users/{id}/{parameter}
 
