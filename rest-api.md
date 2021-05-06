@@ -2,7 +2,9 @@
 Query Parameters: 'id', 'username'...
 
 ## Table of Contents
-1. [Request: {parameter} by ID](#id)
+1. GET Requests
+   1. [Request: {parameter} by ID](#id)
+2. POST Requests
 ***
 
 ### Event: Request {parameter} by ID <a name="id"></a>
