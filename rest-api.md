@@ -8,13 +8,15 @@
 │   |   |   ├── user_n.json
 
 # user_#.json:
+```js
 {
-   "id":"1", []: # user ID
-   "display_name": "test1",
-   "username": "test1username",
-   "password": "artdude1password",
-   "avatar": {"head": 1, "eyes": 2, "hair": 5}
+   "id":"1", // user ID
+   "display_name": "test1", // display name
+   "username": "test1username", // username
+   "password": "artdude1password", // password
+   "avatar": {"head": 1, "eyes": 2, "hair": 5} // avatar
 }
+```
 
 ## Table of Contents
 1. GET Requests
