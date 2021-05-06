@@ -9,7 +9,23 @@
 Events that are able to be listened for...
 ### Event: New Connection <a name="wnc"></a>
 
-### Example: New Connection 
+### Example: New Connection
+```js
+/* When a new user connects a socket connection is made */
+socket = io.connect(...)
+
+/* Make a new user object */
+user = new User(various user fields...)
+
+/* Store user data */
+let data = {
+  x: user.pos.x
+  /* etc. */
+}
+  
+/* Send this data to the server */
+socket.emit('newConnection', data)
+```
 
 ### Event: Disconnect <a name = "wdc"></a>
 
