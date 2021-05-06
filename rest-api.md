@@ -3,10 +3,10 @@
 ├── collaborative-ware
 |   ├── private
 │   |   ├── users
-│   |   |   ├── user_1.json
-│   |   |   ├── user_2.json
+│   |   |   ├── 1.json
+│   |   |   ├── 2.json
 │   |   |   ├── ...
-│   |   |   ├── user_n.json
+│   |   |   ├── n.json
 ```
 
 ## user_#.json:
