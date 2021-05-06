@@ -7,6 +7,10 @@
 │   |   |   ├── 2.json
 │   |   |   ├── ...
 │   |   |   ├── n.json
+│   |   ├── images
+│   |   |   ├── brushes
+│   |   |   ├── desktops
+│   |   |   |   ├── icons
 ```
 
 ## user_#.json:
