@@ -1,6 +1,6 @@
 ## File Structure:
 ```
-├── collaborative-ware
+├── collaborative-artware
 |   ├── private
 │   |   ├── users
 │   |   |   ├── 1.json
