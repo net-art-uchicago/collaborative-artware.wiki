@@ -9,8 +9,13 @@
 │   |   |   ├── n.json
 │   |   ├── images
 │   |   |   ├── brushes
+|   │   |   |   ├── 1
+|   |   │   |   |   ├── 1.png
+|   |   │   |   |   ├── 2.png
+|   │   |   |   ├── 2
+|   │   |   |   ├── n
 │   |   |   ├── desktops
-│   |   |   |   ├── icons
+│   |   |   ├── icons
 ```
 
 ## user_#.json:
@@ -28,7 +33,6 @@
 1. GET Requests
    1. [Request: {parameter} by ID](#id)
 2. POST Requests
-   1. [Post: {parameter} by ID](#idpost)
 ***
 
 ### Event: Request {parameter} by ID <a name="id"></a>
@@ -40,9 +44,3 @@
 URL Format: http://localhost:8000/api/users/{id}/{parameter}
 
 Example: http://localhost:8000/api/users/2/username
-
-### Event: Post {parameter} by ID <a name="idpost"></a>
-
-{id} : user id
-
-{parameter} : specified parameter | Supported Parameters: {'username'}
