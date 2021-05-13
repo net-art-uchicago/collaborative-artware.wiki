@@ -94,7 +94,7 @@ All clients will emit the *mouse* event when they want their movement to be refl
 ```
 **Example:** 
 ```js
-/* listening for event to draw other users’ brushes
+/* listening for event to draw other users’ brushes */
 socket.on('draw', (data) => {
   loadImage(data.brushType, (brush) => {
     // update color
