@@ -1,10 +1,15 @@
 ## Table of Contents
-1. GET Requests
+1. [File Structure](#file_structure)
+2. [User JSON](#user_json)
+3. [Brush JSON](#brush_json)
+4. [Desktop JSON](#desktop_json)
+5. [Icon JSON](#icon_json)
+6. [GET Requests]
    1. [Request: {parameter} by ID](#id)
-2. POST Requests
+7. [POST Requests]
 ***
 
-## File Structure:
+## File Structure: <a name="file_structure"></a>
 ```
 ├── collaborative-artware
 |   ├── private
@@ -33,7 +38,7 @@
 
 ```
 
-## user_#.json:
+## {user_#}.json: <a name="user_json"></a>
 ```js
 {
    "user_id":"1", // user ID
@@ -44,7 +49,7 @@
 }
 ```
 
-## brush_#.json:
+## {brush_#}.json: <a name="brush_json"></a>
 ```js
 {
    "brush_id":"1", // brush ID
@@ -54,7 +59,7 @@
 }
 ```
 
-## desktop_#.json:
+## {desktop_#}.json: <a name="desktop_json"></a>
 ```js
 {
    "desktop_id":"1", // desktop ID
@@ -62,7 +67,7 @@
 }
 ```
 
-## icon_#.json:
+## {icon_#}.json: <a name="icon_json"></a>
 ```js
 {
    "icon_id":"1", // icon ID
