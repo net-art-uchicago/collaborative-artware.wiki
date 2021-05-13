@@ -2,8 +2,11 @@
 1. [Whiteboard](#wb)
    1. [New Connection](#wnc)
    2. [Disconnect](#wdc)
-   3. [Update](#updog)
+   3. [Update](#wup)
 2. [Computer Lab](#cl)
+   1. [New Connection](#bnc)
+   2. [Disconnect](#bdc)
+   3. [Update](#cup)
 ***
 
 ## Whiteboard  <a name="wb"></a>
@@ -17,10 +20,11 @@ socket = io.connect(...)
 
 /* Make a new user object */
 user = new User(various user fields...)
+users.push(user)
 
 /* Store user data */
 let data = {
-  x: user.pos.x
+  x: user.pos.x,
   y: user.pos.y
   /* this could include brushes, avatars etc. */
 }
@@ -37,3 +41,39 @@ socket.emit('newConnection', data)
 ***
 
 ## Computer Lab <a name="cl"></a>
+
+The main things to listen for in the computer lab are **new user connections**, **user disconnections**, and the **user movement** around the lab. But we also have to consider the **state of the desktops** in the computer lab, that is, when a new user connects or a user disconnects, we have to update the view to show that a desktop has been populated/unpopulated. We had discussed ~20 as a cap to the amount of desktops in an instance of a computer lab, so we can start our computer lab with 20 empty desktops and construct our connection handler to assign the user to an available desktop. 
+
+A very hacky example of how to do this can be found [here](https://editor.p5js.org/melahi/sketches/kJC1qEuMd)! Here we build out a grid of desktop objects in setup and use information from a user connection to update the fields of an available desktop object.
+
+### Event: New Connection <a name="bnc"></a>
+As we discussed above, when a new user joins the computer lab we not only have to emit data about the user but also the new state of the desktops.
+### Example: New Connection
+```js
+/* Let's make some arrays to keep track of our users */
+let users = []
+/* When a new user connects, a socket connection is made */
+socket = io.connect(local port/deployment port goes here...)
+
+/* Make a new user object */
+user = new User(various user fields...)
+/* Add the user to our list of users */
+users.push(user)
+
+/* Store data */
+let data = {
+  x: user.pos.x,
+  y: user.pos.y,
+  desktops: desktops
+  /* this could include brushes, avatars etc. */
+}
+  
+/* Send this data to the server  */
+socket.emit('newConnection', data)
+```
+
+### Event: Disconnect <a name = "bdc"></a>
+
+```js
+delete
+```
