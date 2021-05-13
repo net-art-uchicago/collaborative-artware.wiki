@@ -12,6 +12,8 @@
 ## Whiteboard  <a name="wb"></a>
 Events that are able to be listened for...
 ### New Connection <a name="wnc"></a>
+A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
+
 **Event Name:** newConnection 
 
 **Type:** listen,emit
@@ -19,10 +21,11 @@ Events that are able to be listened for...
 **Payload:** 
 ``` ts
 {
-    id: Number,
-    displayName: String,
-    brushData: String[],
-    avatar/cursor: String
+  id: Number,
+  displayName: String,
+  brushData: String[],
+  avatar/cursor: String,
+  ...
 }
 ```
 **Example:** 
@@ -36,20 +39,41 @@ users.push(user)
 
 /* Store user data */
 let data = {
-  x: user.pos.x,
-  y: user.pos.y
+  id: user.id
+  displayName: user.displayName
   /* this could include brushes, avatars etc. */
 }
   
-/* Send this data to the server */
+/* Send new user data to the server */
 socket.emit('newConnection', data)
+
+/* Receive data from new user */
+socket.on('newConnection', (data) => {
+  const newUser = new User(...data)
+  users.push(newUser)
+})
 ```
 
-### Event: Disconnect <a name = "wdc"></a>
+### New Disconnect <a name = "wdc"></a>
+All clients should listen to **new disconnect** to receive the user IDs of any client that leaves the whiteboard.
 
-### Example: Disconnect
+**Event Name:** newDisconnect 
 
+**Type:** listen
 
+**Payload:** 
+``` ts
+{
+  id: Number
+}
+```
+**Example:**
+``` js
+/* Receive id from a user who left */
+socket.on('newDisconnect', (data) => {
+  users = users.filter((u) => u.id !== data.id)
+})
+```
 ***
 
 ## Computer Lab <a name="cl"></a>
