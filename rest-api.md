@@ -28,7 +28,7 @@
 1. GET Requests
    1. [Request: {parameter} by ID](#id)
 2. POST Requests
-   1. [Post: {parameter} by ID](#id)
+   1. [Post: {parameter} by ID]
 ***
 
 ### Event: Request {parameter} by ID <a name="id"></a>
