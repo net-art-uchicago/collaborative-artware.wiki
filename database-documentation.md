@@ -1,1 +1,96 @@
-asdf
+## Table of Contents
+1. [File Structure](#file_structure)
+   1. [User JSON](#user_json)
+   2. [Brush JSON](#brush_json)
+   3. [Desktop JSON](#desktop_json)
+   4. [Icon JSON](#icon_json)
+2. [GET Requests]
+   1. [Request: {parameter} by ID](#id)
+3. [POST Requests]
+***
+
+## File Structure: <a name="file_structure"></a>
+```
+├── collaborative-artware
+|   ├── private
+│   |   ├── user_data
+│   |   |   ├── 1
+|   │   |   |   ├── 1.json
+│   |   |   |   ├── images
+│   |   |   |   |   ├── brushes
+|   │   |   |   |   |   ├── 1.json
+|   |   │   |   |   |   ├── 2.json
+│   |   |   |   |   ├── desktops
+|   |   |   |   |   |   ├── 1.json
+│   |   |   |   |   ├── icons
+|   |   |   |   |   |   ├── 1.json
+│   |   |   ├── 2
+│   |   |   ├── ...
+│   |   |   ├── n
+│   |   ├── user_images
+│   |   |   ├── 1
+|   │   |   |   ├── 1.json
+│   |   |   |   ├── images
+│   |   |   |   |   ├── brushes
+|   │   |   |   |   |   ├── 1.png
+|   |   │   |   |   |   ├── 2.png
+│   |   |   |   |   ├── desktops
+|   |   |   |   |   |   ├── 1.png
+│   |   |   |   |   ├── icons
+|   |   |   |   |   |   ├── 1.png
+│   |   |   ├── 2
+│   |   |   ├── ...
+│   |   |   ├── n
+
+```
+
+## {user_#}.json: <a name="user_json"></a>
+```js
+{
+   "user_id": 1, // user ID
+   "display_name": "test1", // display name
+   "username": "test1username", // username
+   "password": "48731543817", // password hash
+   "avatar": {"head": 1, "eyes": 2, "hair": 5} // avatar
+}
+```
+
+## {brush_#}.json: <a name="brush_json"></a>
+```js
+{
+   "brush_id": 1, // brush ID
+   "brush_name": "brush 1", // brush name
+   "original_name": "user 123, // name of original brush creator
+   "original_id": 1, // id of original brush creator
+   "link": "../../../../{user_id}/brushes/{brush_id}/{brush_id}.png"
+}
+```
+
+## {desktop_#}.json: <a name="desktop_json"></a>
+```js
+{
+   "desktop_id": 1, // desktop ID
+   "desktop_name": "desktop 1", // desktop name
+}
+```
+
+## {icon_#}.json: <a name="icon_json"></a>
+```js
+{
+   "icon_id": 1, // icon ID
+   "icon_name": "icon 1", // icon name
+   "original_name": "user 123, // name of original brush creator
+   "original_id": 1, // id of original brush creator
+   "link": "../../../../{user_id}/icons/{icon_id}/{icon_id}.png"
+}
+```
+
+### Event: Request {parameter} by ID <a name="id"></a>
+
+{id} : user id
+
+{parameter} : specified parameter | Supported Parameters: {'username'}
+
+URL Format: http://localhost:8000/api/users/{id}/{parameter}
+
+Example: http://localhost:8000/api/users/2/username
