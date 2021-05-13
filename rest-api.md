@@ -1,12 +1,12 @@
 ## Table of Contents
 1. [File Structure](#file_structure)
-2. [User JSON](#user_json)
-3. [Brush JSON](#brush_json)
-4. [Desktop JSON](#desktop_json)
-5. [Icon JSON](#icon_json)
-6. [GET Requests]
+   1. [User JSON](#user_json)
+   2. [Brush JSON](#brush_json)
+   3. [Desktop JSON](#desktop_json)
+   4. [Icon JSON](#icon_json)
+2. [GET Requests]
    1. [Request: {parameter} by ID](#id)
-7. [POST Requests]
+3. [POST Requests]
 ***
 
 ## File Structure: <a name="file_structure"></a>
