@@ -2,8 +2,8 @@
 1. [Whiteboard](#wb)
    1. [New Connection](#wnc)
    2. [Disconnect](#wdc)
-   3. [Update](#wup)
    4. [Mouse](#wm)
+   5. [Get and Send Existing Info](#wgs)
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
@@ -112,28 +112,33 @@ socket.emit('mouse', {
 ```
 
 
-### Get and Send Existing Info <a name="wm"></a>
+### Get and Send Existing Info <a name="wgs"></a>
 Any of the clients will listen for **send existing info** event in order to send the current canvas state and present users to a new client. They will then emit this information back through **get existing info**, which the new client will listen for.
 
-getExistingInfo|listen,emit | `{ socketId: String }`|
-|sendExistingInfo|listen | `{socketId: String, existingUsers: { [id: String]: User }, canvas: String }`
+<table>
+<tr>
+<th> Event Name </th>
+<th> Type </th>
+<th> Payload </th>
+</tr>
+<tr>
+<td> sendExistingInfo </td>
+<td> listen </td>
+<td> 
 
-**Event Name:** sendExistingInfo 
-
-**Type:** listen
-
-**Payload:** 
 ``` ts
 {
   socketId: String
 }
-
 ```
-**Event Name:** getExistingInfo 
 
-**Type:** listen,emit
+</td>
+</tr>
+<tr>
+<td> getExistingInfo </td>
+<td> listen, emit </td>
+<td>
 
-**Payload:** 
 ``` ts
 {
   socketId: String,
@@ -142,6 +147,10 @@ getExistingInfo|listen,emit | `{ socketId: String }`|
 }
 
 ```
+</td>
+</tr>
+</table>
+
 **Example:** 
 ```js
 /* assigning canvas to a variable so it can later be converted to String */
