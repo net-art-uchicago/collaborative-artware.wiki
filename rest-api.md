@@ -54,8 +54,8 @@
 {
    "brush_id":"1", // brush ID
    "name": "brush 1", // brush name
-   "local": false, // whether brush created by current user
-   "link": "../../../../{user_id}/brushes/{brush_id}/{brush_id}.png" // relative link to brush if not created by user
+   "local": false,
+   "link": "../../../../{user_id}/brushes/{brush_id}/{brush_id}.png"
 }
 ```
 
