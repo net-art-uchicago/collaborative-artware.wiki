@@ -73,8 +73,8 @@
 {
    "icon_id": 1, // icon ID
    "icon_name": "icon 1", // icon name
-   "local": false, // user_id and link NULL when true
-   "user_id": 1, // id of brush creator user
+   "original_name": "user 123, // name of original brush creator
+   "original_id": 1, // id of original brush creator
    "link": "../../../../{user_id}/icons/{icon_id}/{icon_id}.png"
 }
 ```
