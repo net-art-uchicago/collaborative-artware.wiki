@@ -74,7 +74,8 @@ socket.on('newDisconnect', (data) => {
 ```
 
 ### Mouse <a name="wm"></a>
-All clients will emit the *mouse* event when they want their movement to be reflected in the canvas of other clients. Clients will listen to this event to recreate their movement/drawing
+All clients will emit the *mouse* event when they want their movement to be reflected in the canvas of other clients. Clients will listen to this event to recreate their movement/drawing.
+
 **Event Name:** mouse 
 
 **Type:** listen,emit
