@@ -54,8 +54,8 @@
 {
    "brush_id": 1, // brush ID
    "brush_name": "brush 1", // brush name
-   "local": false, // user_id and link NULL when true
-   "user_id": 1, // id of brush creator user
+   "original_name": "user 123, // name of original brush creator
+   "original_id": 1, // id of original brush creator
    "link": "../../../../{user_id}/brushes/{brush_id}/{brush_id}.png"
 }
 ```
