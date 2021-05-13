@@ -102,6 +102,13 @@ socket.on('draw', (data) => {
   })
 })
 
+/* emitting the event (in draw function) */
+socket.emit('draw', { 
+  id: user.id,
+  pos: { x: mouseX, y: mouseY },
+  mousePressed: mouseIsPressed,
+  ...
+})
 ```
 
 
