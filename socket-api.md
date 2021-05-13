@@ -91,7 +91,6 @@ All clients will emit the *mouse* event when they want their movement to be refl
   dim: { x: Number, y: Number },
 }
 
-
 ```
 **Example:** 
 ```js
@@ -109,6 +108,60 @@ socket.emit('mouse', {
   pos: { x: mouseX, y: mouseY },
   mousePressed: mouseIsPressed,
   ...
+})
+```
+
+
+### Get and Send Existing Info <a name="wm"></a>
+Any of the clients will listen for **send existing info** event in order to send the current canvas state and present users to a new client. They will then emit this information back through **get existing info**, which the new client will listen for.
+
+getExistingInfo|listen,emit | `{ socketId: String }`|
+|sendExistingInfo|listen | `{socketId: String, existingUsers: { [id: String]: User }, canvas: String }`
+
+**Event Name:** sendExistingInfo 
+
+**Type:** listen
+
+**Payload:** 
+``` ts
+{
+  socketId: String
+}
+
+```
+**Event Name:** getExistingInfo 
+
+**Type:** listen,emit
+
+**Payload:** 
+``` ts
+{
+  socketId: String,
+  existingUsers: { [id: String]: User },
+  canvas: String,
+}
+
+```
+**Example:** 
+```js
+/* assigning canvas to a variable so it can later be converted to String */
+canvas = createCanvas(W, H) // (assuming some predefined canvas height and width)
+
+/* send existing info to a new user */
+socket.on('sendExistingInfo', (socketId) => {
+  // copy other users and add yourself
+  const existingUsers = users
+  // convert canvas to base64 to send
+  const canvas64 = canvas.canvas.toDataURL()
+  // send data as well as socketId
+  socket.emit('getExistingInfo', { socketId, existingUsers, canvas64 })
+})
+
+// receive info for existing users, which you will only do if you just joined
+socket.on('getExistingInfo', ({ existingUsers, canvas64 }) => {
+  // loading existing canvas as an image 
+  loadImage(canvas64, (img) => image(img, 0, 0, W, H))
+  users = [user, ...existingUsers]
 })
 ```
 
