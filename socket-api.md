@@ -3,6 +3,7 @@
    1. [New Connection](#wnc)
    2. [Disconnect](#wdc)
    3. [Update](#wup)
+   4. [Mouse](#wm)
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
@@ -12,6 +13,8 @@
 ## Whiteboard  <a name="wb"></a>
 Events that are able to be listened for...
 ### New Connection <a name="wnc"></a>
+A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
+
 **Event Name:** newConnection 
 
 **Type:** listen,emit
@@ -19,35 +22,87 @@ Events that are able to be listened for...
 **Payload:** 
 ``` ts
 {
-    id: Number,
-    displayName: String,
-    brushData: String[],
-    avatar/cursor: String
+  id: Number,
+  displayName: String,
+  brushData: String[],
+  avatar/cursor: String,
+  ...
 }
 ```
 **Example:** 
 ```js
 /* When a new user connects, a socket connection is made */
 socket = io.connect(...)
-
 /* Make a new user object */
 user = new User(various user fields...)
 users.push(user)
-
 /* Store user data */
 let data = {
-  x: user.pos.x,
-  y: user.pos.y
+  id: user.id
+  displayName: user.displayName
   /* this could include brushes, avatars etc. */
 }
   
-/* Send this data to the server */
+/* Send new user data to the server */
 socket.emit('newConnection', data)
+/* Receive data from new user */
+socket.on('newConnection', (data) => {
+  const newUser = new User(...data)
+  users.push(newUser)
+})
 ```
 
-### Event: Disconnect <a name = "wdc"></a>
+### New Disconnect <a name = "wdc"></a>
+All clients should listen to **new disconnect** to receive the user IDs of any client that leaves the whiteboard.
 
-### Example: Disconnect
+**Event Name:** newDisconnect 
+
+**Type:** listen
+
+**Payload:** 
+``` ts
+{
+  id: Number
+}
+```
+**Example:**
+``` js
+/* Receive id from a user who left */
+socket.on('newDisconnect', (data) => {
+  users = users.filter((u) => u.id !== data.id)
+})
+```
+
+### Mouse <a name="wm"></a>
+All clients will emit the *mouse* event when they want their movement to be reflected in the canvas of other clients. Clients will listen to this event to recreate their movement/drawing
+**Event Name:** mouse 
+
+**Type:** listen,emit
+
+**Payload:** 
+``` ts
+{
+  id: Number,
+  pos: { x: Number, y: Number },
+  mousePressed: Boolean, // only if we want to show their cursor or other non-drawing movements
+  fill: [r, g, b, a] Number[],
+  brushType: String,
+  dim: { x: Number, y: Number },
+}
+
+
+```
+**Example:** 
+```js
+/* listening for event to draw other users’ brushes
+socket.on('draw', (data) => {
+  loadImage(data.brushType, (brush) => {
+    // update color
+    image(brush, data.pos.x, data.pos.y, data.dim.x, data.dim.y)
+  })
+})
+
+```
 
 
 ***
