@@ -11,9 +11,21 @@
 
 ## Whiteboard  <a name="wb"></a>
 Events that are able to be listened for...
-### Event: New Connection <a name="wnc"></a>
+### New Connection <a name="wnc"></a>
+**Event Name:** newConnection 
 
-### Example: New Connection
+**Type:** listen,emit
+
+**Payload:** 
+``` ts
+{
+    id: Number,
+    displayName: String,
+    brushData: String[],
+    avatar/cursor: String
+}
+```
+**Example:** 
 ```js
 /* When a new user connects, a socket connection is made */
 socket = io.connect(...)
