@@ -41,7 +41,7 @@
 ## {user_#}.json: <a name="user_json"></a>
 ```js
 {
-   "user_id":"1", // user ID
+   "user_id": 1, // user ID
    "display_name": "test1", // display name
    "username": "test1username", // username
    "password": "48731543817", // password hash
@@ -52,9 +52,10 @@
 ## {brush_#}.json: <a name="brush_json"></a>
 ```js
 {
-   "brush_id":"1", // brush ID
-   "name": "brush 1", // brush name
-   "local": false,
+   "brush_id": 1, // brush ID
+   "brush_name": "brush 1", // brush name
+   "local": false, // user_id and link NULL when true
+   "user_id": 1, // id of brush creator user
    "link": "../../../../{user_id}/brushes/{brush_id}/{brush_id}.png"
 }
 ```
@@ -62,17 +63,18 @@
 ## {desktop_#}.json: <a name="desktop_json"></a>
 ```js
 {
-   "desktop_id":"1", // desktop ID
-   "name": "desktop 1", // desktop name
+   "desktop_id": 1, // desktop ID
+   "desktop_name": "desktop 1", // desktop name
 }
 ```
 
 ## {icon_#}.json: <a name="icon_json"></a>
 ```js
 {
-   "icon_id":"1", // icon ID
-   "name": "icon 1", // icon name
-   "local": false,
+   "icon_id": 1, // icon ID
+   "icon_name": "icon 1", // icon name
+   "local": false, // user_id and link NULL when true
+   "user_id": 1, // id of brush creator user
    "link": "../../../../{user_id}/icons/{icon_id}/{icon_id}.png"
 }
 ```
