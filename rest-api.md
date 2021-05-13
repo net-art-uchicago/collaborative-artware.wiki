@@ -42,3 +42,7 @@ URL Format: http://localhost:8000/api/users/{id}/{parameter}
 Example: http://localhost:8000/api/users/2/username
 
 ### Event: Post {parameter} by ID <a name="idpost"></a>
+
+{id} : user id
+
+{parameter} : specified parameter | Supported Parameters: {'username'}
