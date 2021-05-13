@@ -29,7 +29,6 @@
    1. [Request: {parameter} by ID](#id)
 2. POST Requests
    1. [Post: {parameter} by ID](#idpost)
-   2. [Post: {parameter} by BRUSH](#brushpost)
 ***
 
 ### Event: Request {parameter} by ID <a name="id"></a>
@@ -47,5 +46,3 @@ Example: http://localhost:8000/api/users/2/username
 {id} : user id
 
 {parameter} : specified parameter | Supported Parameters: {'username'}
-
-### Event: Post {parameter} by BRUSH <a name="brushpost"></a>
