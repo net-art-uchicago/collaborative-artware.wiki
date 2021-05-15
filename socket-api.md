@@ -24,8 +24,7 @@ A new client should use emit using **new connection** to send existing clients t
 {
   id: Number,
   displayName: String,
-  avatar/cursor: String,
-  ...
+  avatar/cursor: String // if want to display those
 }
 ```
 **Example:** 
@@ -39,7 +38,7 @@ users.push(user)
 let data = {
   id: user.id
   displayName: user.displayName
-  /* this could include brushes, avatars etc. */
+  /* this could include any other info */
 }
   
 /* Send new user data to the server */
