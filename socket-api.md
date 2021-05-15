@@ -34,7 +34,7 @@ A new client should use emit using **new connection** to send existing clients t
 socket = io.connect(...)
 /* Make a new user object */
 user = new User(various user fields...)
-users.push(user)
+users = { [user.id]: user }
 /* Store user data */
 let data = {
   id: user.id
@@ -47,7 +47,7 @@ socket.emit('newConnection', data)
 /* Receive data from new user */
 socket.on('newConnection', (data) => {
   const newUser = new User(...data)
-  users.push(newUser)
+  users[newUser.id] = newUser
 })
 ```
 
@@ -68,7 +68,7 @@ All clients should listen to **new disconnect** to receive the user IDs of any c
 ``` js
 /* Receive id from a user who left */
 socket.on('newDisconnect', (data) => {
-  users = users.filter((u) => u.id !== data.id)
+  delete users[data.id]
 })
 ```
 
@@ -96,9 +96,9 @@ All clients will emit the *mouse* event when they want their movement to be refl
 ```js
 /* listening for event to draw other users’ brushes */
 socket.on('mouse', (data) => {
-  loadImage(data.brushType, (brush) => {
+  loadImage(data.brush, (brushImage) => {
     // update color
-    image(brush, data.pos.x, data.pos.y, data.dim.x, data.dim.y)
+    image(brushImage, data.pos.x, data.pos.y, data.dim.x, data.dim.y)
   })
 })
 
@@ -158,19 +158,18 @@ canvas = createCanvas(W, H) // (assuming some predefined canvas height and width
 
 /* send existing info to a new user */
 socket.on('sendExistingInfo', (socketId) => {
-  // copy other users and add yourself
-  const existingUsers = users
   // convert canvas to base64 to send
   const canvas64 = canvas.canvas.toDataURL()
   // send data as well as socketId
-  socket.emit('getExistingInfo', { socketId, existingUsers, canvas64 })
+  socket.emit('getExistingInfo', { socketId, existingUsers: users, canvas64 })
 })
 
 // receive info for existing users, which you will only do if you just joined
 socket.on('getExistingInfo', ({ existingUsers, canvas64 }) => {
   // loading existing canvas as an image 
   loadImage(canvas64, (img) => image(img, 0, 0, W, H))
-  users = [user, ...existingUsers]
+  // adding existing users to 'users' object
+  users = { ...users, ...existingUsers }
 })
 ```
 
