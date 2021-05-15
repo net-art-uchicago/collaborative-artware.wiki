@@ -24,7 +24,6 @@ A new client should use emit using **new connection** to send existing clients t
 {
   id: Number,
   displayName: String,
-  brushData: String[],
   avatar/cursor: String,
   ...
 }
@@ -85,10 +84,11 @@ All clients will emit the *mouse* event when they want their movement to be refl
 {
   id: Number,
   pos: { x: Number, y: Number },
-  mousePressed: Boolean, // only if we want to show their cursor or other non-drawing movements
   fill: [r, g, b, a] Number[],
-  brushType: String,
+  brush: String (path),
+  brushSound: String (path),
   dim: { x: Number, y: Number },
+  mousePressed: Boolean // only if we want to show their cursor or other non-drawing movements
 }
 
 ```
