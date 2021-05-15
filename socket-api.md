@@ -24,16 +24,18 @@ A new client should use emit using **new connection** to send existing clients t
 {
   id: Number,
   displayName: String,
-  brushes: String[] (paths),
-  avatar/cursor: String // if want to display those
+  brushes: String[] (paths)
 }
 ```
+We will reference this payload as `User` in later socket events.
+
 **Example:** 
 ```js
 /* When a new user connects, a socket connection is made */
 socket = io.connect(...)
-/* Make a new user object */
+/* Make a new User object */
 user = new User(various user fields...)
+/* On the client side, we keep track of all current users on the canvas */
 users = { [user.id]: user }
 /* Store user data */
 let data = {
