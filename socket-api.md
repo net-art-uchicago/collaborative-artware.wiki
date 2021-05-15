@@ -24,6 +24,7 @@ A new client should use emit using **new connection** to send existing clients t
 {
   id: Number,
   displayName: String,
+  brushes: String[] (paths),
   avatar/cursor: String // if want to display those
 }
 ```
