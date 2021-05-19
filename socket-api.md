@@ -15,7 +15,7 @@
 ### New Connection <a name="wnc"></a>
 A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
 
-**Event Name:** newConnection 
+**Event Name:** whiteboardConnection 
 
 **Type:** listen,emit
 
@@ -45,9 +45,9 @@ let data = {
 }
   
 /* Send new user data to the server */
-socket.emit('newConnection', data)
+socket.emit('whiteboardConnection', data)
 /* Receive data from new user */
-socket.on('newConnection', (data) => {
+socket.on('whiteboardConnection', (data) => {
   const newUser = new User(...data)
   users[newUser.id] = newUser
 })
@@ -56,7 +56,7 @@ socket.on('newConnection', (data) => {
 ### New Disconnect <a name = "wdc"></a>
 All clients should listen to **new disconnect** to receive the user IDs of any client that leaves the whiteboard.
 
-**Event Name:** newDisconnect 
+**Event Name:** whiteboardDisconnect 
 
 **Type:** listen
 
@@ -69,7 +69,7 @@ All clients should listen to **new disconnect** to receive the user IDs of any c
 **Example:**
 ``` js
 /* Receive id from a user who left */
-socket.on('newDisconnect', (data) => {
+socket.on('whiteboardDisconnect', (data) => {
   delete users[data.id]
 })
 ```
@@ -77,7 +77,7 @@ socket.on('newDisconnect', (data) => {
 ### Mouse <a name="wm"></a>
 All clients will emit the *mouse* event when they want their movement to be reflected in the canvas of other clients. Clients will listen to this event to recreate their movement/drawing.
 
-**Event Name:** mouse 
+**Event Name:** whiteboardMouse 
 
 **Type:** listen,emit
 
@@ -97,7 +97,7 @@ All clients will emit the *mouse* event when they want their movement to be refl
 **Example:** 
 ```js
 /* listening for event to draw other users’ brushes */
-socket.on('mouse', (data) => {
+socket.on('whiteboardMouse', (data) => {
   loadImage(data.brush, (brushImage) => {
     // update color
     image(brushImage, data.pos.x, data.pos.y, data.dim.x, data.dim.y)
@@ -105,7 +105,7 @@ socket.on('mouse', (data) => {
 })
 
 /* emitting the event (in draw function) */
-socket.emit('mouse', { 
+socket.emit('whiteboardMouse', { 
   id: user.id,
   pos: { x: mouseX, y: mouseY },
   mousePressed: mouseIsPressed,
@@ -124,7 +124,7 @@ Any of the clients will listen for **send existing info** event in order to send
 <th> Payload </th>
 </tr>
 <tr>
-<td> sendExistingInfo </td>
+<td> sendExistingWhiteboardInfo </td>
 <td> listen </td>
 <td> 
 
@@ -137,7 +137,7 @@ Any of the clients will listen for **send existing info** event in order to send
 </td>
 </tr>
 <tr>
-<td> getExistingInfo </td>
+<td> getExistingWhiteboardInfo </td>
 <td> listen, emit </td>
 <td>
 
@@ -159,15 +159,15 @@ Any of the clients will listen for **send existing info** event in order to send
 canvas = createCanvas(W, H) // (assuming some predefined canvas height and width)
 
 /* send existing info to a new user */
-socket.on('sendExistingInfo', (socketId) => {
+socket.on('sendExistingWhiteboardInfo', (socketId) => {
   // convert canvas to base64 to send
   const canvas64 = canvas.canvas.toDataURL()
   // send data as well as socketId
-  socket.emit('getExistingInfo', { socketId, existingUsers: users, canvas64 })
+  socket.emit('getExistingWhiteboardInfo', { socketId, existingUsers: users, canvas64 })
 })
 
 // receive info for existing users, which you will only do if you just joined
-socket.on('getExistingInfo', ({ existingUsers, canvas64 }) => {
+socket.on('getExistingWhiteboardInfo', ({ existingUsers, canvas64 }) => {
   // loading existing canvas as an image 
   loadImage(canvas64, (img) => image(img, 0, 0, W, H))
   // adding existing users to 'users' object
