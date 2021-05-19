@@ -7,7 +7,7 @@
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
-   3. [Update](#cup)
+   3. [Mouse](#bm)
 ***
 
 ## Whiteboard  <a name="wb"></a>
@@ -184,34 +184,104 @@ The main things to listen for in the computer lab are **new user connections**, 
 
 A very hacky example of how to do this can be found [here](https://editor.p5js.org/melahi/sketches/kJC1qEuMd)! Here we build out a grid of desktop objects in setup and use information from a user connection to update the fields of an available desktop object.
 
-### Event: New Connection <a name="bnc"></a>
-As we discussed above, when a new user joins the computer lab we not only have to emit data about the user but also the new state of the desktops.
-### Example: New Connection
+### New Connection <a name="bnc"></a>
+A new client should use emit using labConnect to send existing clients their information. Other client should listen for this information to receive it.
+
+**Event Name:** labConnect
+
+**Type:** listen, emit
+
+**Payload:**
+```ts
+{
+  id: Number,
+  displayName: String,
+  avatar: [body_part1, body_part2,...] String[],
+  desktop_id: Number
+}
+```
+**Example**
 ```js
-/* Let's make some arrays to keep track of our users */
-let users = []
+
 /* When a new user connects, a socket connection is made */
 socket = io.connect(local port/deployment port goes here...)
 
 /* Make a new user object */
 user = new User(various user fields...)
-/* Add the user to our list of users */
-users.push(user)
+/* On the client side, we keep track of all current users on the board and indices of available desktops*/
+users = { [user.id]: user }
+desktops[user.desktop_id] = true
 
-/* Store data */
+/* Store user data */
 let data = {
-  x: user.pos.x,
-  y: user.pos.y,
-  desktops: desktops
-  /* this could include brushes, avatars etc. */
+  id: user.id,
+  displayName: user.displayName,
+  avatar : user.avatar,
+  desktop_id: user.desktop_id
+  /* any other information */
 }
   
 /* Send this data to the server  */
-socket.emit('newConnection', data)
+socket.emit('labConnect', data)
+/* Receive new user data */
+socket.on('labConnect', (data) => {
+  const newUser = new User(...data)
+  users[newUser.id] = newUser
+  desktops[newUser.desktop_id] = true
+}
 ```
 
-### Event: Disconnect <a name = "bdc"></a>
+### Disconnect <a name = "bdc"></a>
+All clients should listen for labDisconnect to receive the user IDs of any client that leaves the computer lab (whether by timeout or by intention) and also for the ID of the desktop they were using.
+**Event Name:** labDisconnect
+
+**Type:** listen, emit
+
+**Payload:**
+```ts
+{
+  id: Number,
+  desktop_id: Number
+}
+```
+
+**Example**
 
 ```js
-delete
+/* Receive the leaver's ID and Desktop ID */ 
+socket.on('labDisconnect', (data) => {
+  delete user[data.id]
+  desktops[data.desktop_id] = false
+})
+```
+### Mouse <a name = "bm"></a>
+All clients emit the mouse event when they want their movement to be reflected on the canvas of the other clients. Clients will listen to this event to recreate the other users' movement.
+
+**Event Name:** labMouse
+
+**Type:** listen, emit
+
+**Payload:**
+```ts
+{
+  id: Number,
+  pos: { x: Number, y: Number },
+  avatar: [body_part1, body_part2,...] String[]
+}
+```
+**Example** 
+```js
+/* listening for other users' movement */
+socket.on('labMouse', (data) => {
+  loadImage(data.avatar, (avatarImage) => {
+    image(avatarImage, data.pos.x, data.pos.y)
+  })
+})
+
+/* emitting (draw function) */
+socket.emit('labMouse',  {
+  id: user.id,
+  pos: {x : mouseX, mouseY},
+  ...
+}
 ```
