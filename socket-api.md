@@ -11,7 +11,7 @@
 ***
 
 ## Whiteboard  <a name="wb"></a>
-Events that are able to be listened for...
+
 ### New Connection <a name="wnc"></a>
 A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
 
