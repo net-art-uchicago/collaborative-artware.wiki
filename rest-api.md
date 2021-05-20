@@ -1,36 +1,8 @@
-## Login
-**(POST)** `/api/loign`
-
-This endpoint is used to authenticate a user into the app
-
-REQUEST:
-- **username**: [String] a unique user's username
-- **password** [String] users's password
-
-RESPONSE:
-
-if there was an error
-```js
-{
-  error: "error message"
-}
-```
-otherwise
-```js
-{
-  message: "successfully logged in"
-}
-```
-
-
-
--------
-
 ## Table of Contents
 1. [File Structure](#file_structure)
 2. [GET Requests]
-   1. [Request: {parameter} by ID](#id)
 3. [POST Requests]
+   1. Login (#login)
 ***
 
 ## File Structure: <a name="file_structure"></a>
@@ -67,6 +39,34 @@ otherwise
 │   |   |   ├── n
 
 ```
+
+## Login <a name="login"></a>
+**(POST)** `/api/loign`
+
+This endpoint is used to authenticate a user into the app
+
+REQUEST:
+- **username**: [String] a unique user's username
+- **password** [String] users's password
+
+RESPONSE:
+
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "successfully logged in"
+}
+```
+
+
+
+-------
 
 
 ### Event: Request {parameter} by ID <a name="id"></a>
