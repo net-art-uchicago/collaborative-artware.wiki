@@ -4,7 +4,7 @@
 This endpoint is used to authenticate a user into the app
 
 REQUEST:
-- **username**: [String] a unique usersname
+- **username**: [String] a unique user's username
 - **password** [String] users's password
 
 RESPONSE:
