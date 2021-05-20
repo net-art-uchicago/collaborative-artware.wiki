@@ -8,6 +8,7 @@ REQUEST:
 - **password** [String] users's password
 
 RESPONSE:
+
 if there was an error
 ```js
 {
