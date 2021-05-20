@@ -2,7 +2,7 @@
 1. [File Structure](#file_structure)
 2. [GET Requests]
 3. [POST Requests]
-   1. Login (#login)
+   1. [Login](#login)
 ***
 
 ## File Structure: <a name="file_structure"></a>
@@ -67,14 +67,3 @@ otherwise
 
 
 -------
-
-
-### Event: Request {parameter} by ID <a name="id"></a>
-
-{id} : user id
-
-{parameter} : specified parameter | Supported Parameters: {'username'}
-
-URL Format: http://localhost:8000/api/users/{id}/{parameter}
-
-Example: http://localhost:8000/api/users/2/username
