@@ -41,7 +41,7 @@
 ```
 
 ## Login <a name="login"></a>
-**(POST)** `/api/loign`
+**(POST)** `/api/login`
 
 This endpoint is used to authenticate a user into the app
 
