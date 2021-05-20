@@ -1,3 +1,30 @@
+## Login
+**(POST)** `/api/loign`
+
+This endpoint is used to authenticate a user into the app
+
+REQUEST:
+- **username**: [String] a unique usersname
+- **password** [String] users's password
+
+RESPONSE:
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "successfully logged in"
+}
+```
+
+
+
+-------
+
 ## Table of Contents
 1. [File Structure](#file_structure)
 2. [GET Requests]
