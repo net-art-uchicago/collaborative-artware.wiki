@@ -1,4 +1,4 @@
-## Table of Contents
+## Table of Contents <a name="toc"></a>
 1. [File Structure](#file_structure)
 2. [GET Requests]
 3. [POST Requests]
@@ -63,7 +63,7 @@ otherwise
   message: "successfully logged in"
 }
 ```
-
+[Back to Top](#toc)
 
 
 -------
