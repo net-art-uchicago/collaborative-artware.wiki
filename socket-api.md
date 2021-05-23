@@ -1,61 +1,45 @@
 ## Table of Contents
 1. [Whiteboard](#wb)
-   1. [Emitters](#wbe)
-      1. [Broadcast User](#wbbu)
-      2. [Send Existing Info](#wbsei)
-      3. [Broadcast Mouse](#wbbm)
-   2. [Listeners](#wbl)
+   1. [Listeners](#wbl)
       1. [Receive User](#wbru)
       2. [Request to Send Existing Info](#wbrtsei)
       3. [Receive Existing Info](#wbrei)
       4. [Receive Mouse](#wbrm)
       5. [Receive Disconnected User Id](#wbrdui)
+   2. [Emitters](#wbe)
+      1. [Broadcast User](#wbbu)
+      2. [Send Existing Info](#wbsei)
+      3. [Broadcast Mouse](#wbbm)
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
    3. [Mouse](#bm)
 ***
 
-## Whiteboard  <a name="wb"></a>
+# Whiteboard  <a name="wb"></a>
+Below we outline the events that the whiteboard front-end is able to listen for and emit. Each event will include:
+* **Event Name:** The name of the event, which is passed as the first argument to `socket.on()` for listeners and `socket.emit()` for emitters.
+* **Payload:** The expected data to be emitted/listened for. This also provides the expected types of each attribute in the payload object. Types such as `Base64String` and `PathString` are for clarity only and should be passed in the form of a vanilla JavaScript `String`.
+* **Example:** Sample usage for the event. All examples should be consistent with one another and require the setup below. The choice of creating a class for a user, as well as a `Map` to store all the user information is specific to the examples below and not a requirement to use the API.
+    ```js
+    /* When a new user connects, a socket connection is made */
+    socket = io()
+    
+    /* There exists a User class, which we create an instance of for our own user */
+    user = new User(/* various user fields... */)
+    
+    /* We assign the canvas to a variable so it can later be converted to String */
+    canvas = createCanvas(W, H) // (assuming some predefined canvas height and width)
+    
+    /* We store all users in a Map of userId to User, which we in initialize with our own user */
+    users = new Map([user.id, user])
+    ```
 
-### Emitters <a name="wbe"></a>
+## Listeners <a name="wbl"></a>
 
-#### Broadcast User <a name="wbbu"></a>
-**Event Name:** broadcastWhiteboardUser
+### Receive User <a name="wbru"></a>
+When a new user joins, every other client will listen for this event to receive the information of that new user. The object below will be referenced as `User` in later events.
 
-**Payload:** 
-``` ts
-{
-  id: Number,
-  displayName: String,
-  brushes: String[] (paths)
-}
-```
-
-**Example:** 
-```js
-/* When a new user connects, a socket connection is made */
-socket = io()
-/* Make a new User object */
-user = new User(/* various user fields... */)
-
-/* Store user data */
-let data = {
-  id: user.id,
-  displayName: user.displayName,
-  brushes: user.brushes
-}
-  
-/* Send new user data to the server */
-socket.emit('broadcastWhiteboardUser', data)
-```
-#### Send Existing Info <a name="wbsei"></a>
-
-#### Broadcast Mouse <a name="wbbm"></a>
-
-### Listeners <a name="wbl"></a>
-
-#### Receive User <a name="wbru"></a>
 **Event Name:** receiveWhiteboardUser
 
 **Payload:** 
@@ -63,76 +47,96 @@ socket.emit('broadcastWhiteboardUser', data)
 {
   id: Number,
   displayName: String,
-  brushes: String[] (paths)
+  brushes: PathString[]
 }
 ```
 **Example:** 
 ```js
-/* On the client side, we keep track of all current users on the canvas */
-users = new Map()
-
+/* add new user to 'users' Map */
 socket.on('receiveWhiteboardUser', (data) => {
   const newUser = new User(/* fields from data */)
   users.set(newUser.id, newUser)
 })
 ```
 
-#### Request to Send Existing Info <a name="wbrtsei"></a>
+### Request to Send Existing Info <a name="wbrtsei"></a>
+When a new user joins, the server will request one of the existing clients (at random) to update the new user on that information. Clients will listen to this event and within that handler emit the existing information to that new user using [sendExistingWhiteboardInfo](#wbsei).
 
-#### Receive Existing Info <a name="wbrei"></a>
+**Event Name:** requestToSendExistingWhiteboardInfo
 
-#### Receive Mouse <a name="wbrm"></a>
+**Payload:**
+```ts
+{
+  socketId: String
+}
+```
+**Example:**
 
+```js
+/* send existing info to a new user */
+socket.on('requestToSendExistingWhiteboardInfo', (data) => {
+  // emit existing info using sendExistingWhiteboardInfo
+})
+```
 
+### Receive Existing Info <a name="wbrei"></a>
+A new user will listen for this event to be updated on the existing information in the whiteboard. `User` below is referring to the payload of [receiveWhiteboardUser](#wbru).
 
+**Event Name:** receiveExistingWhiteboardInfo
 
-### New Connection <a name="wnc"></a>
-A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
+**Payload:**
+``` ts
+{
+  canvas64: Base64String,
+  existingUsers: User[]
+}
+```
 
-**Event Name:** whiteboardConnection 
+**Example:**
 
-**Type:** listen,emit
+```js
+/* update canvas and 'users' Map based on existing info */
+socket.on('receiveExistingWhiteboardInfo', (data) => {
+  // loading existing canvas as an image 
+  loadImage(data.canvas64, (img) => image(img, 0, 0, W, H))
+  // adding existing users to 'users' Map
+  data.existingUsers.forEach((userObj) => {
+    users.set(userObj.id, new User(/* fields from userObj */))
+  })
+})
+```
+### Receive Mouse <a name="wbrm"></a>
+Users will listen to this event to receive drawing data as other users are using the whiteboard.
+
+**Event Name:** receiveWhiteboardMouse 
 
 **Payload:** 
 ``` ts
 {
   id: Number,
-  displayName: String,
-  brushes: String[] (paths)
+  pos: { x: Number, y: Number },
+  color: String,
+  brush: String (path),
+  brushSound: String (path),
+  size: Number
 }
 ```
-We will reference this payload as `User` in later socket events.
 
 **Example:** 
 ```js
-/* When a new user connects, a socket connection is made */
-socket = io.()
-/* Make a new User object */
-user = new User(various user fields...)
-/* On the client side, we keep track of all current users on the canvas */
-users = { [user.id]: user }
-/* Store user data */
-let data = {
-  id: user.id
-  displayName: user.displayName
-  /* this could include any other info */
-}
-  
-/* Send new user data to the server */
-socket.emit('whiteboardConnection', data)
-/* Receive data from new user */
-socket.on('whiteboardConnection', (data) => {
-  const newUser = new User(...data)
-  users[newUser.id] = newUser
+/* listening for event to draw other users’ brushes */
+socket.on('receiveWhiteboardMouse', (data) => {
+  loadImage(data.brush, (brushImage) => {
+    // update color
+    image(brushImage, data.pos.x, data.pos.y, data.size, data.size)
+  })
 })
 ```
 
-### New Disconnect <a name = "wdc"></a>
-All clients should listen to **new disconnect** to receive the user IDs of any client that leaves the whiteboard.
+### Receive Disconnected User Id <a name="wbrdui"></a>
+When a user disconnects, the server will send the id of the disconnected user to all other users. With this event, they can handle the deletion of that user.
 
-**Event Name:** whiteboardDisconnect 
-
-**Type:** listen
+**Event Name:** receiveDisconnectedUserId 
 
 **Payload:** 
 ``` ts
@@ -142,112 +146,99 @@ All clients should listen to **new disconnect** to receive the user IDs of any c
 ```
 **Example:**
 ``` js
-/* Receive id from a user who left */
-socket.on('whiteboardDisconnect', (data) => {
-  delete users[data.id]
+/* removing user who disconnected from 'users' Map */
+socket.on('receiveDisconnectedUserId', (data) => {
+  users.delete(data.id)
 })
 ```
 
-### Mouse <a name="wm"></a>
-All clients will emit the *mouse* event when they want their movement to be reflected in the canvas of other clients. Clients will listen to this event to recreate their movement/drawing.
+## Emitters <a name="wbe"></a>
 
-**Event Name:** whiteboardMouse 
+### Broadcast User <a name="wbbu"></a>
+When a new user joins, they should broadcast their user information to all other clients by emitting this event. 
 
-**Type:** listen,emit
+**Event Name:** broadcastWhiteboardUser
+
+**Payload:** 
+``` ts
+{
+  id: Number,
+  displayName: String,
+  brushes: PathString[]
+}
+```
+
+**Example:** 
+```js
+/* Send new user data to the server */
+socket.emit('broadcastWhiteboardUser', {
+  id: user.id,
+  displayName: user.displayName,
+  brushes: user.brushes
+})
+```
+### Send Existing Info <a name="wbsei"></a>
+When a user receives a request to send the existing information of a board (via [requestToSendExistingWhiteboardInfo](#wbrtsei), they can emit this event to send the information back. `User` below is referring to the payload of [receiveWhiteboardUser](#wbru).
+
+**Event Name:** sendExistingWhiteboardInfo
+
+**Payload:** 
+``` ts
+{
+  socketId: String, 
+  canvas64: Base64String,
+  existingUsers: User[],
+}
+```
+
+**Example:** 
+```js
+
+/* send existing info to a new user (in 'requestToSendExistingWhiteboardInfo' handler)  */
+// convert 'users' Map to array of objects
+const existingUsers = [...users.values()].map((user) => ({ 
+  id: user.id,
+  displayName: user.displayName,
+  brushes: user.brushes
+}))
+// convert canvas to base64 encoded string
+const canvas64 = canvas.canvas.toDataURL()
+// send data as well as socketId
+socket.emit('sendExistingWhiteboardInfo', { socketId, existingUsers, canvas64 })
+```
+
+
+### Broadcast Mouse <a name="wbbm"></a>
+When a user draws on the whiteboard, they can emit this event to broadcast their drawing information to all other users
+
+**Event Name:** broadcastWhiteboardMouse 
 
 **Payload:** 
 ``` ts
 {
   id: Number,
   pos: { x: Number, y: Number },
-  fill: [r, g, b, a] Number[],
-  brush: String (path),
-  brushSound: String (path),
-  dim: { x: Number, y: Number },
-  mousePressed: Boolean // only if we want to show their cursor or other non-drawing movements
+  color: String,
+  brush: PathString,
+  brushSound: PathString,
+  size: Number
 }
-
 ```
+
 **Example:** 
 ```js
-/* listening for event to draw other users’ brushes */
-socket.on('whiteboardMouse', (data) => {
-  loadImage(data.brush, (brushImage) => {
-    // update color
-    image(brushImage, data.pos.x, data.pos.y, data.dim.x, data.dim.y)
-  })
-})
-
 /* emitting the event (in draw function) */
-socket.emit('whiteboardMouse', { 
+socket.emit('broadcastWhiteboardMouse', { 
   id: user.id,
   pos: { x: mouseX, y: mouseY },
-  mousePressed: mouseIsPressed,
-  ...
+  // other information
 })
 ```
 
 
-### Get and Send Existing Info <a name="wgs"></a>
-Any of the clients will listen for **send existing info** event in order to send the current canvas state and present users to a new client. They will then emit this information back through **get existing info**, which the new client will listen for.
 
-<table>
-<tr>
-<th> Event Name </th>
-<th> Type </th>
-<th> Payload </th>
-</tr>
-<tr>
-<td> sendExistingWhiteboardInfo </td>
-<td> listen </td>
-<td> 
 
-``` ts
-{
-  socketId: String
-}
-```
 
-</td>
-</tr>
-<tr>
-<td> getExistingWhiteboardInfo </td>
-<td> listen, emit </td>
-<td>
-
-``` ts
-{
-  socketId: String,
-  existingUsers: { [id: String]: User },
-  canvas: String,
-}
-
-```
-</td>
-</tr>
-</table>
-
-**Example:** 
-```js
-/* assigning canvas to a variable so it can later be converted to String */
-canvas = createCanvas(W, H) // (assuming some predefined canvas height and width)
-
-/* send existing info to a new user */
-socket.on('sendExistingWhiteboardInfo', (socketId) => {
-  // convert canvas to base64 to send
-  const canvas64 = canvas.canvas.toDataURL()
-  // send data as well as socketId
-  socket.emit('getExistingWhiteboardInfo', { socketId, existingUsers: users, canvas64 })
-})
-
-// receive info for existing users, which you will only do if you just joined
-socket.on('getExistingWhiteboardInfo', ({ existingUsers, canvas64 }) => {
-  // loading existing canvas as an image 
-  loadImage(canvas64, (img) => image(img, 0, 0, W, H))
-  // adding existing users to 'users' object
-  users = { ...users, ...existingUsers }
-})
-```
 
 
 ***
