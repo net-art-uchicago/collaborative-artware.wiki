@@ -116,8 +116,8 @@ Users will listen to this event to receive drawing data as other users are using
   id: Number,
   pos: { x: Number, y: Number },
   color: String,
-  brush: String (path),
-  brushSound: String (path),
+  brush: PathString,
+  brushSound: PathString,
   size: Number
 }
 ```
