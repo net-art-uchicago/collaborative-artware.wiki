@@ -1,9 +1,15 @@
 ## Table of Contents
 1. [Whiteboard](#wb)
-   1. [New Connection](#wnc)
-   2. [Disconnect](#wdc)
-   4. [Mouse](#wm)
-   5. [Get and Send Existing Info](#wgs)
+   1. [Emitters](#wbe)
+      1. [Broadcast User](#wbbu)
+      2. [Send Existing Info](#wbsei)
+      3. [Broadcast Mouse](#wbbm)
+   2. [Listeners](#wbl)
+      1. [Receive User](#wbru)
+      2. [Request to Send Existing Info](#wbrtsei)
+      3. [Receive Existing Info](#wbrei)
+      4. [Receive Mouse](#wbrm)
+      5. [Receive Disconnected User Id](#wbrdui)
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
@@ -11,6 +17,74 @@
 ***
 
 ## Whiteboard  <a name="wb"></a>
+
+### Emitters <a name="wbe"></a>
+
+#### Broadcast User <a name="wbbu"></a>
+**Event Name:** broadcastWhiteboardUser
+
+**Payload:** 
+``` ts
+{
+  id: Number,
+  displayName: String,
+  brushes: String[] (paths)
+}
+```
+
+**Example:** 
+```js
+/* When a new user connects, a socket connection is made */
+socket = io()
+/* Make a new User object */
+user = new User(/* various user fields... */)
+
+/* Store user data */
+let data = {
+  id: user.id,
+  displayName: user.displayName,
+  brushes: user.brushes
+}
+  
+/* Send new user data to the server */
+socket.emit('broadcastWhiteboardUser', data)
+```
+#### Send Existing Info <a name="wbsei"></a>
+
+#### Broadcast Mouse <a name="wbbm"></a>
+
+### Listeners <a name="wbl"></a>
+
+#### Receive User <a name="wbru"></a>
+**Event Name:** receiveWhiteboardUser
+
+**Payload:** 
+``` ts
+{
+  id: Number,
+  displayName: String,
+  brushes: String[] (paths)
+}
+```
+**Example:** 
+```js
+/* On the client side, we keep track of all current users on the canvas */
+users = new Map()
+
+socket.on('receiveWhiteboardUser', (data) => {
+  const newUser = new User(/* fields from data */)
+  users.set(newUser.id, newUser)
+})
+```
+
+#### Request to Send Existing Info <a name="wbrtsei"></a>
+
+#### Receive Existing Info <a name="wbrei"></a>
+
+#### Receive Mouse <a name="wbrm"></a>
+
+
+
 
 ### New Connection <a name="wnc"></a>
 A new client should use emit using **new connection** to send existing clients their user information. Other clients should listen for this information to receive it.
@@ -32,7 +106,7 @@ We will reference this payload as `User` in later socket events.
 **Example:** 
 ```js
 /* When a new user connects, a socket connection is made */
-socket = io.connect(...)
+socket = io.()
 /* Make a new User object */
 user = new User(various user fields...)
 /* On the client side, we keep track of all current users on the canvas */
