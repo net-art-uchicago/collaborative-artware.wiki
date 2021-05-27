@@ -60,7 +60,8 @@ if there was an error
 otherwise
 ```js
 {
-  message: "successfully logged in"
+  message: "access granted"
+  data = { username: user.username }
 }
 ```
 [Back to Top](#toc)
