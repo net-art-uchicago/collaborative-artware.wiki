@@ -7,6 +7,8 @@
 2. [GET Requests]
    1. [Request: {parameter} by ID](#id)
 3. [POST Requests]
+   1. [Login](#login)
+
 ***
 
 ## File Structure: <a name="file_structure"></a>
@@ -94,3 +96,33 @@
 URL Format: http://localhost:8000/api/users/{id}/{parameter}
 
 Example: http://localhost:8000/api/users/2/username
+
+```
+
+## Login <a name="login"></a>
+**(POST)** `/api/login`
+
+This endpoint is used to authenticate a user into the app
+
+REQUEST:
+- **username**: [String] a unique user's username
+- **password** [String] users's password
+
+RESPONSE:
+
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "successfully logged in"
+}
+```
+[Back to Top](#toc)
+
+
+-------
