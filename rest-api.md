@@ -61,7 +61,6 @@ otherwise
 ```js
 {
   message: "access granted"
-  data = { username: user.username }
 }
 ```
 [Back to Top](#toc)
