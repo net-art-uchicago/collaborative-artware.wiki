@@ -117,7 +117,6 @@ Users will listen to this event to receive drawing data as other users are using
   pos: { x: Number, y: Number },
   color: String,
   brush: PathString,
-  brushSound: PathString,
   size: Number
 }
 ```
@@ -220,7 +219,6 @@ When a user draws on the whiteboard, they can emit this event to broadcast their
   pos: { x: Number, y: Number },
   color: String,
   brush: PathString,
-  brushSound: PathString,
   size: Number
 }
 ```
