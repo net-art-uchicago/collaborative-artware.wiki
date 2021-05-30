@@ -3,8 +3,8 @@
 2. [GET Requests]
    1. [Get Brushes](#brushes)
 3. [POST Requests]
-   1. [New Brush](#newbrush)
-   2. [Login](#login)
+   1. [Login](#login)
+   2. [New Brush](#newbrush)
 ***
 
 ## File Structure: <a name="file_structure"></a>
