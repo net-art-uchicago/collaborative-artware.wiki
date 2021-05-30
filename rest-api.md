@@ -1,9 +1,10 @@
 ## Table of Contents <a name="toc"></a>
 1. [File Structure](#file_structure)
 2. [GET Requests]
-   1. [Brushes](#brushes)
+   1. [Get Brushes](#brushes)
 3. [POST Requests]
-   1. [Login](#login)
+   1. [New Brush](#newbrush)
+   2. [Login](#login)
 ***
 
 ## File Structure: <a name="file_structure"></a>
