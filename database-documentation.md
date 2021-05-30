@@ -1,4 +1,4 @@
-## Table of Contents
+## Table of Contents <a name="toc"></a>
 1. [File Structure](#file_structure)
    1. [User JSON](#user_json)
    2. [BrushData JSON](#brush_json)
