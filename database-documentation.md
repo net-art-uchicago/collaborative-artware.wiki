@@ -1,13 +1,14 @@
 ## Table of Contents
 1. [File Structure](#file_structure)
    1. [User JSON](#user_json)
-   2. [Brush JSON](#brush_json)
+   2. [BrushData JSON](#brush_json)
    3. [Desktop JSON](#desktop_json)
    4. [Icon JSON](#icon_json)
 2. [GET Requests]
-   1. [Brushes](#brushes)
+   1. [Get Brushes](#brushdata)
 3. [POST Requests]
    1. [Login](#login)
+   2. [New Brush](#newbrush)
 
 ***
 
@@ -87,13 +88,10 @@
 }
 ```
 
-## Brushes <a name="brushes"></a>
-**(GET)** `/api/brushes`
+## BrushData <a name="brushes"></a>
+**(GET)** `/api/brushdata`
 
 This endpoint is used to retrieve a user's brushes
-
-REQUEST:
-- **username**: [String] a unique user's username
 
 RESPONSE:
 
@@ -106,7 +104,7 @@ if there was an error
 otherwise
 ```js
 {
-  message: "access granted"
+  message: "retrieved brushed"
 }
 ```
 [Back to Top](#toc)
@@ -135,6 +133,31 @@ otherwise
 {
   message: "access granted"
   data = { username: user.username }
+}
+```
+[Back to Top](#toc)
+
+## NewBrush <a name="newbrush"></a>
+**(GET)** `/api/newbrush`
+
+This endpoint is used to retrieve a user's brushes
+
+REQUEST:
+- **brush**: [String] brush stamp
+- **name** [String] brush name
+
+RESPONSE:
+
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "new brush success"
 }
 ```
 [Back to Top](#toc)
