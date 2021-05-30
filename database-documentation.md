@@ -5,7 +5,7 @@
    3. [Desktop JSON](#desktop_json)
    4. [Icon JSON](#icon_json)
 2. [GET Requests]
-   1. [Get Brushes](#brushdata)
+   1. [Get Brushes](#brushes)
 3. [POST Requests]
    1. [Login](#login)
    2. [New Brush](#newbrush)
@@ -104,7 +104,7 @@ if there was an error
 otherwise
 ```js
 {
-  message: "retrieved brushed"
+  message: "retrieved brushes"
 }
 ```
 [Back to Top](#toc)
