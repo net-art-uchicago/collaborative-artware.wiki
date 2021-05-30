@@ -1,6 +1,7 @@
 ## Table of Contents <a name="toc"></a>
 1. [File Structure](#file_structure)
 2. [GET Requests]
+   1. [Brushes](#brushes)
 3. [POST Requests]
    1. [Login](#login)
 ***
@@ -39,6 +40,30 @@
 │   |   |   ├── n
 
 ```
+
+## Brushes <a name="brushes"></a>
+**(GET)** `/api/brushes`
+
+This endpoint is used to retrieve a user's brushes
+
+REQUEST:
+- **username**: [String] a unique user's username
+
+RESPONSE:
+
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "access granted"
+}
+```
+[Back to Top](#toc)
 
 ## Login <a name="login"></a>
 **(POST)** `/api/login`
