@@ -124,24 +124,26 @@ otherwise
 This endpoint is used to create a new user
 
 REQUEST:
-- **id**: [String] user id
-- **username** [String] username
-- **username** [String] username
-- **username** [String] username
-- **username** [String] username
+- **id**: [String] user's id
+- **username** [String] user's username
+- **display_name** [String] user's display name
+- **password** [String] user's password
+- **head** [String] user's avatar head
+- **eyes** [String] user's avatar eyes
+- **hair** [String] user's avatar hair
 
 RESPONSE:
 
 if there was an error
 ```js
 {
-  error: "error message"
+  error: "unable to create user"
 }
 ```
 otherwise
 ```js
 {
-  message: "new brush success"
+  message: "user successfully created"
 }
 
 
