@@ -15,15 +15,10 @@
 ├── collaborative-artware
 |   ├── private
 │   |   ├── user_data
-│   |   |   ├── 1
-|   │   |   |   ├── 1.json
-│   |   |   |   ├── images
-│   |   |   |   |   ├── brushes.json
-│   |   |   |   |   ├── desktops.json
-│   |   |   |   |   ├── icons.json
-│   |   |   ├── 2
+|   │   |   ├── 1.json
+│   |   |   ├── 2.json
 │   |   |   ├── ...
-│   |   |   ├── n
+│   |   |   ├── n.json
 │   |   ├── user_images
 │   |   |   ├── 1
 |   │   |   |   ├── 1.json
