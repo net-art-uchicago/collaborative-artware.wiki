@@ -43,9 +43,9 @@
    "username": "test1username", // username
    "password": "48731543817", // password hash
    "avatar": {"head": 1, "eyes": 2, "hair": 5} // avatar
-   "brushes": {name: "brush name", path: "private/user_images/{id}/brushes/{name}.png"} // brushes
-   "desktops": {name: "desktop name", path: "private/user_images/{id}/desktops/{name}.png"} // desktops [TODO]
-   "icons": {name: "icon name", path: "private/user_images/{id}/icons/{name}.png"} // icons [TODO]
+   "brushes": {"name": "brush name", "path": "private/user_images/{id}/brushes/{name}.png"} // brushes
+   "desktops": {"name": "desktop name", "path": "private/user_images/{id}/desktops/{name}.png"} // desktops [TODO]
+   "icons": {"name": "icon name", "path": "private/user_images/{id}/icons/{name}.png"} // icons [TODO]
 }
 ```
 
