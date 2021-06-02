@@ -18,13 +18,9 @@
 │   |   |   ├── 1
 |   │   |   |   ├── 1.json
 │   |   |   |   ├── images
-│   |   |   |   |   ├── brushes
-|   │   |   |   |   |   ├── 1.json
-|   |   │   |   |   |   ├── 2.json
-│   |   |   |   |   ├── desktops
-|   |   |   |   |   |   ├── 1.json
-│   |   |   |   |   ├── icons
-|   |   |   |   |   |   ├── 1.json
+│   |   |   |   |   ├── brushes.json
+│   |   |   |   |   ├── desktops.json
+│   |   |   |   |   ├── icons.json
 │   |   |   ├── 2
 │   |   |   ├── ...
 │   |   |   ├── n
