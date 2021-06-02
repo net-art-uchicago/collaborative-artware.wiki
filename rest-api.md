@@ -121,6 +121,26 @@ otherwise
 ## Create User <a name="createuser"></a>
 **(POST)** `/api/createuser`
 
+This endpoint is used to create a new user
+
+REQUEST:
+- **brush**: [String] brush stamp
+- **name** [String] brush name
+
+RESPONSE:
+
+if there was an error
+```js
+{
+  error: "error message"
+}
+```
+otherwise
+```js
+{
+  message: "new brush success"
+}
+
 [Back to Top](#toc)
 
 
