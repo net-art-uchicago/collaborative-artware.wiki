@@ -145,6 +145,7 @@ otherwise
 {
   message: "user successfully created"
 }
+```
 
 
 [Back to Top](#toc)
