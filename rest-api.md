@@ -120,6 +120,7 @@ otherwise
 
 ## Create User <a name="createuser"></a>
 **(POST)** `/api/createuser`
+
 [Back to Top](#toc)
 
 
