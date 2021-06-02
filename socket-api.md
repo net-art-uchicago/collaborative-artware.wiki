@@ -6,10 +6,12 @@
       3. [Receive Existing Info](#wbrei)
       4. [Receive Mouse](#wbrm)
       5. [Receive Disconnected User Id](#wbrdui)
+      6. [Receive YouTube Update](#wbrytu)
    2. [Emitters](#wbe)
       1. [Broadcast User](#wbbu)
       2. [Send Existing Info](#wbsei)
       3. [Broadcast Mouse](#wbbm)
+      3. [Broadcast YouTube Update](#wbbytu)
 2. [Computer Lab](#cl)
    1. [New Connection](#bnc)
    2. [Disconnect](#bdc)
@@ -151,6 +153,28 @@ socket.on('receiveDisconnectedUserId', (data) => {
 })
 ```
 
+### Receive YouTube Update <a name="wbrytu"></a>
+When another user interacts with the YouTube sound element, this event is used to handle that change.
+
+**Event Name:** receiveYTUpdate
+
+**Payload:** 
+``` ts
+{
+  type: ('load' | 'play' | 'pause'),
+  url?: String
+}
+```
+**Example:**
+``` js
+/* removing user who disconnected from 'users' Map */
+socket.on('receiveYTUpdate', (data) => {
+  if (data.type === 'play') youTube.elt.play()
+  else if (data.type === 'pause') youTube.elt.pause()
+  else if (data.type === 'load') youTube.elt.loadVideo(data.url)
+})
+```
+
 ## Emitters <a name="wbe"></a>
 
 ### Broadcast User <a name="wbbu"></a>
@@ -233,7 +257,25 @@ socket.emit('broadcastWhiteboardMouse', {
 })
 ```
 
+### Broadcast YouTube Update <a name="wbrytu"></a>
+When a user interacts with the YouTube sound element, this event is used send that change to everyone else.
 
+**Event Name:** broadcastYTUpdate
+
+**Payload:** 
+``` ts
+{
+  type: ('load' | 'play' | 'pause'),
+  url?: String
+}
+```
+**Example:**
+``` js
+/* removing user who disconnected from 'users' Map */
+youTube.elt.addEventListener('videoLoaded', (e) => {
+  socket.emit('broadcastYTUpdate', { type: 'load', url: e.detail })
+})
+```
 
 
 
