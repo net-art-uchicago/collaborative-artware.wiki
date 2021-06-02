@@ -5,6 +5,9 @@
 3. [POST Requests]
    1. [Login](#login)
    2. [New Brush](#newbrush)
+   3. [Create User](#createuser)
+
+
 ***
 
 ## File Structure: <a name="file_structure"></a>
@@ -114,6 +117,9 @@ otherwise
   message: "new brush success"
 }
 ```
+
+## Create User <a name="createuser"></a>
+**(POST)** `/api/createuser`
 [Back to Top](#toc)
 
 
