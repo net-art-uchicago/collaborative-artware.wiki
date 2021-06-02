@@ -124,8 +124,11 @@ otherwise
 This endpoint is used to create a new user
 
 REQUEST:
-- **brush**: [String] brush stamp
-- **name** [String] brush name
+- **id**: [String] user id
+- **username** [String] username
+- **username** [String] username
+- **username** [String] username
+- **username** [String] username
 
 RESPONSE:
 
@@ -140,6 +143,7 @@ otherwise
 {
   message: "new brush success"
 }
+
 
 [Back to Top](#toc)
 
