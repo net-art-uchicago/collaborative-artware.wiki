@@ -50,3 +50,5 @@ If you'd like to dive deeper, you can access an [excerpt](https://www.nettime.or
 - [Draw to Art](https://www.youtube.com/watch?v=Y1x52RMwM0Q) by Google Creative Lab, Google Arts & Culture Lab and [IYOIYO](https://iyoiyo.studio/)  
 
 - Auto-Illustrator (documented [here](https://archive.transmediale.de/content/signwave-auto-illustrator) and [here](https://artelectronicmedia.com/en/artwork/auto-illustrator/)) by [Adrian Ward](https://en.wikipedia.org/wiki/Adrian_Ward_(artist)).
+
+- [KidPix.app](https://kidpix.app/) (web port of the classic [KidPix](https://en.wikipedia.org/wiki/Kid_Pix) app) by [vikrum](https://twitter.com/vikrum5000)
